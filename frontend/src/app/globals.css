@@ -1,0 +1,316 @@
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Custom Properties ─────────────────────── */
+:root {
+  --font-inter: 'Inter';
+  --font-space-grotesk: 'Space Grotesk';
+  --font-jetbrains: 'JetBrains Mono';
+  --cream: #FAF9F6;
+  --cream-warm: #F5F0EB;
+  --cream-deep: #EDE8E1;
+  --espresso: #1C1917;
+  --espresso-light: #44403C;
+  --espresso-muted: #78716C;
+  --peach: #FF9F7F;
+  --peach-glow: rgba(255,159,127,0.20);
+  --peach-deep: #E8845C;
+  --border: rgba(28,25,23,0.06);
+  --border-hover: rgba(28,25,23,0.12);
+  --glass-bg: rgba(250,249,246,0.72);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #F9F7F4;
+  color: #1C1917;
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─── Selection ─────────────────────── */
+::selection {
+  background: rgba(255,159,127,0.25);
+  color: #1C1917;
+}
+
+/* ─── Scrollbar ─────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #F9F7F4; }
+::-webkit-scrollbar-thumb { background: rgba(28,25,23,0.10); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(28,25,23,0.20); }
+
+/* ─── Warm Grain Background ─────────── */
+
+/* 1. The temperature drift — warm ivory top-left bleeds to near-white bottom-right.
+      No color hue, just a luminosity/warmth shift. Subtle but unmistakable. */
+.warm-drift {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(240, 230, 218, 0.30) 0%,
+      rgba(245, 242, 238, 0.14) 30%,
+      rgba(252, 251, 250, 0.00) 55%,
+      rgba(248, 248, 247, 0.08) 80%,
+      rgba(242, 241, 240, 0.12) 100%
+    );
+}
+
+/* 2. The grain — dense film paper texture. This IS the design statement.
+      baseFrequency 0.65 = medium grain, not too coarse, not digital-noisy.
+      opacity 0.038 = visible but never overpowering. */
+.warm-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.038;
+  /* Tiled 512px SVG feTurbulence — renders as real paper grain */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 512px 512px;
+}
+
+/* ─── Dashboard layouts ─────────────── */
+body:has(.dark-layout) {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  color: #f1f5f9;
+}
+.dark-layout { min-height: 100vh; }
+
+/* ─── Utilities ─────────────────────── */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── Peach gradient text ───────────── */
+.text-peach-gradient {
+  background: linear-gradient(135deg, #FF9F7F 0%, #E06B3A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Warm shimmer text ─────────────── */
+.text-warm-shimmer {
+  background: linear-gradient(90deg, #1C1917 0%, #FF9F7F 30%, #E06B3A 50%, #FF9F7F 70%, #1C1917 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ─── Glass card (light) ────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(28,25,23,0.06);
+}
+
+/* ─── Peach border glow ─────────────── */
+.peach-border {
+  border: 1px solid rgba(255,159,127,0.15);
+  box-shadow: 0 0 20px rgba(255,159,127,0.04), 0 -1px 0 rgba(255,255,255,0.60) inset;
+}
+.peach-border:hover {
+  border-color: rgba(255,159,127,0.30);
+  box-shadow: 0 0 30px rgba(255,159,127,0.08), 0 -1px 0 rgba(255,255,255,0.80) inset;
+}
+
+/* ─── 3D Depth card ─────────────────── */
+.depth-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(28,25,23,0.06);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.80) inset,
+    0 2px 4px rgba(28,25,23,0.02),
+    0 8px 24px rgba(28,25,23,0.06);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.depth-card:hover {
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.90) inset,
+    0 4px 8px rgba(28,25,23,0.04),
+    0 16px 48px rgba(28,25,23,0.08);
+  transform: translateY(-2px);
+}
+
+/* ─── Blob backgrounds ──────────────── */
+.blob {
+  position: absolute;
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  filter: blur(60px);
+  opacity: 0.5;
+}
+
+/* ─── Canvas overlay ────────────────── */
+.canvas-overlay { pointer-events: none; }
+
+/* ─── Scroll snap ───────────────────── */
+.snap-container {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.snap-item { scroll-snap-align: start; }
+
+/* ─── Font classes ──────────────────── */
+.font-clash { font-family: 'Clash Display', var(--font-space-grotesk), Inter, sans-serif; }
+.font-jetbrains { font-family: var(--font-jetbrains), 'JetBrains Mono', monospace; }
+
+/* ─── Stat number ───────────────────── */
+.stat-number {
+  font-family: 'Space Grotesk', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Noise overlay for texture ─────── */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* ─── Reduced motion ────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Ticker pause on hover ─────────── */
+.ticker-wrapper:hover .rfm-marquee-container {
+  animation-play-state: paused;
+}
+
+/* ─── Focus styles ──────────────────── */
+:focus-visible {
+  outline: 2px solid #6366F1;
+  outline-offset: 2px;
+}
+
+/* ─── Grid background pattern ───────── */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(99,102,241,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,102,241,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ─── Dot pattern ───────────────────── */
+.bg-dots {
+  background-image: radial-gradient(rgba(99,102,241,0.15) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ─── Noise texture overlay ─────────── */
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ─── Dashboard Glass (scoped) ──────── */
+body:has(.dark-layout) .glass-card {
+  background: rgba(13, 20, 33, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(99,102,241,0.1);
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold transition-all duration-300 ease-out;
+  }
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-500 to-primary-600 text-white hover:from-primary-600 hover:to-primary-700 hover:shadow-lg hover:shadow-primary-500/25 hover:-translate-y-0.5;
+  }
+  .btn-secondary {
+    @apply bg-dark-700/50 border border-dark-600 text-dark-100 hover:bg-dark-600/50 hover:border-dark-500;
+  }
+  .btn-success {
+    @apply bg-gradient-to-r from-success-500 to-success-600 text-white hover:from-success-600 hover:to-success-600;
+  }
+  .btn-danger {
+    @apply bg-gradient-to-r from-danger-500 to-danger-600 text-white hover:from-danger-600 hover:to-danger-600;
+  }
+  .card {
+    @apply bg-dark-800/60 backdrop-blur-xl border border-dark-700/50 rounded-2xl p-6;
+  }
+  .card-hover {
+    @apply card hover:border-primary-500/30 hover:shadow-xl hover:shadow-primary-500/5 transition-all duration-300;
+  }
+  .input {
+    @apply w-full px-4 py-3 bg-dark-800/80 border border-dark-600 rounded-xl text-dark-100 placeholder-dark-400 focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 transition-all duration-200;
+  }
+  .label {
+    @apply block text-sm font-medium text-dark-300 mb-2;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-400 to-primary-600 bg-clip-text text-transparent;
+  }
+  .price-up {
+    @apply text-success-400;
+  }
+  .price-down {
+    @apply text-danger-400;
+  }
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+}
+
+/* ─── Dashboard scrollbars ──────────── */
+.dark-layout::-webkit-scrollbar,
+.dark-layout *::-webkit-scrollbar {
+  width: 8px; height: 8px;
+}
+.dark-layout::-webkit-scrollbar-track,
+.dark-layout *::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+.dark-layout::-webkit-scrollbar-thumb,
+.dark-layout *::-webkit-scrollbar-thumb {
+  background: #475569; border-radius: 4px;
+}
+.dark-layout::-webkit-scrollbar-thumb:hover,
+.dark-layout *::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
